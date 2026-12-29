@@ -474,3 +474,10 @@ están los links y la carga manual.
   el resto, y Tienda BNA, dependen de que cargues a mano lo que ves.
 - ComparaYa: sólo se encuentran las fichas cuya dirección sigue el patrón `monitor-marca-codigo-27`
   (26 de 67); las demás se fijan a mano en `comparaya_slugs`.
+
+## ⏸️ Tracker desactivado (29/12/2026)
+
+El monitor ya se compró, así que el tracker está apagado: el workflow `price_watch.yml` no tiene `schedule` y su job lleva `if: false`
+(no corre ni con el despertador externo). Para reactivarlo: volver a poner el cron `7,37 * * * *` y borrar el `if: false`.
+**Pendiente del dueño:** pausar o borrar el cronjob `despertador-monitor` en cron-job.org (para que no mande mails de falla) y,
+si se quiere, revocar el token de GitHub que usa.

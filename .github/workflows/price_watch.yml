@@ -1,8 +1,8 @@
 name: price-watch
 
 on:
-  schedule:
-    - cron: "7,37 * * * *"  # cada 30 min (GitHub pierde corridas); services/events decide si escanea
+  # TRACKER DESACTIVADO (monitor ya comprado). Para reactivar: volver a poner
+  #   schedule: - cron: "7,37 * * * *"   y borrar el "if: false" del job.
   workflow_dispatch:         # botón "Run workflow" (fuerza todo) o despertador externo (auto=true)
     inputs:
       auto:
@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   scan:
+    if: false                 # tracker desactivado: no corre ni con el despertador externo
     runs-on: ubuntu-latest
     timeout-minutes: 50       # el push y la publicación tienen que entrar aunque un paso se cuelgue
     environment:
